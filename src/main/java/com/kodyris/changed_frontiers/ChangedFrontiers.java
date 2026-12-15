@@ -1,6 +1,8 @@
 package com.kodyris.changed_frontiers;
 
+import com.kodyris.changed_frontiers.init.CFrontiersBlockEntities;
 import com.kodyris.changed_frontiers.init.CFrontiersBlocks;
+import com.kodyris.changed_frontiers.init.CFrontiersCTTabs;
 import com.kodyris.changed_frontiers.init.CFrontiersEntityTypes;
 import com.kodyris.changed_frontiers.init.CFrontiersItems;
 import com.mojang.logging.LogUtils;
@@ -28,6 +30,8 @@ public class ChangedFrontiers
         CFrontiersItems.CFRONTIERS_ITEM_REGISTER.register(modEventBus);
         CFrontiersBlocks.CFRONTIERS_BLOCK_REGISTER.register(modEventBus);
         CFrontiersEntityTypes.CFRONTIERS_ENTITY_REGISTER.register(modEventBus);
+        CFrontiersBlockEntities.CFRONTIERS_BLOCK_ENTITY_REGISTER.register(modEventBus);
+        CFrontiersCTTabs.CFRONTIERS_CT_TAB_REGISTER.register(modEventBus);
 
         MinecraftForge.EVENT_BUS.register(this);
     }
