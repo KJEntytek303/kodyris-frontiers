@@ -1,5 +1,8 @@
 package com.kodyris.changed_frontiers;
 
+import com.kodyris.changed_frontiers.init.CFrontiersBlocks;
+import com.kodyris.changed_frontiers.init.CFrontiersEntityTypes;
+import com.kodyris.changed_frontiers.init.CFrontiersItems;
 import com.mojang.logging.LogUtils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.common.MinecraftForge;
@@ -22,8 +25,10 @@ public class ChangedFrontiers
         IEventBus modEventBus = context.getModEventBus();
 
         modEventBus.addListener(this::commonSetup);
-        
-        // Register ourselves for server and other game events we are interested in
+        CFrontiersItems.CFRONTIERS_ITEM_REGISTER.register(modEventBus);
+        CFrontiersBlocks.CFRONTIERS_BLOCK_REGISTER.register(modEventBus);
+        CFrontiersEntityTypes.CFRONTIERS_ENTITY_REGISTER.register(modEventBus);
+
         MinecraftForge.EVENT_BUS.register(this);
     }
     
