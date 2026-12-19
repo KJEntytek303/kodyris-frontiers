@@ -28,12 +28,14 @@
   "npc.changed_frontiers.b07.advisor_name": "Null",
   "npc.changed_frontiers.b07.administrator_name": "Null",
 
-  "npcdia.changed_frontiers.plhd": "Placeholder - NPC Dialogue Below here",
+  "npcdia.changed_frontiers.b07.plhd": "Placeholder - NPC Dialogue Below here",
   "npcdia.changed_frontiers.b07.tf_storage_guard.noaccess.1": "Sorry, your not on the list.",
   "npcdia.changed_frontiers.b07.tf_storage_guard.noaccess.2": "Sorry, your not on the list.  Move on.",
   "npcdia.changed_frontiers.b07.tf_storage_guard.noaccess.3": "Sorry, your not on the list to enter.",
-  "npcdia.changed_frontiers.b07.tf_storage_guard.access.1": "Your on the list, ",
-  "npcdia.changed_frontiers.b07.tf_storage_guard.access.2": "Your no- oh never mind, you are on the list, ",
+  "npcdia.changed_frontiers.b07.tf_storage_guard.access.1": "You are on the list, ",
+  "npcdia.changed_frontiers.b07.tf_storage_guard.access.2": "You are no- oh never mind, you are on the list, ",
+  "npcdia.changed_frontiers.b07.tf_storage_guard.access.3": "You're on the list, ",
+  "npcdia.changed_frontiers.b07.tf_storage_guard.access.rare.1": "yro'ue on the list, ",
   "npcdia.changed_frontiers.b07.tf_storage_guard.PhoenixTF": "you have access to the Phoenix TF in the main lockers.",
   "npcdia.changed_frontiers.b07.tf_storage_guard.OCTF":"you have access to %tfname%, from locker %lockernumber%.",
   "npcdia.changed_frontiers.b07.tf_storage_guard.all":"seems like your on all of them. Your tf is %tfname%, from locker %lockernumber%"
