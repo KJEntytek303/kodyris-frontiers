@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "changed:syringe", "required": false },
+    { "id": "changed:latex_syringe", "required": false },
+    { "id": "changed:blood_syringe", "required": false },
+    { "id": "#changed_addon:syringes", "required": false },
+    { "id": "changed_addon:syringe_with_litix_cammonia", "required": false },
+    { "id": "changed_addon:laethin_syringe", "required": false },
+    { "id": "changed_addon:diffusion_syringe", "required": false },
+    { "id": "changed_addon:alpha_serum_syringe", "required": false },
+    { "id": "changed_addon:catalyzed_dna", "required": false },
+    { "id": "safe_tf:consciousness_syringe", "required": false },
+    { "id": "safe_tf:suspicious_syringe", "required": false },
+    { "id": "untransfur:untransfur_syringe", "required": false }
+  ]
+}

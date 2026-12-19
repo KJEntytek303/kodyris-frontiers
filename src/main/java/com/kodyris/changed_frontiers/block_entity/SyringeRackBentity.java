@@ -1,17 +1,17 @@
 package com.kodyris.changed_frontiers.block_entity;
 
+import com.kodyris.changed_frontiers.client.menu.SyringeRackMenu;
 import com.kodyris.changed_frontiers.init.CFrontiersBlockEntities;
+import com.kodyris.changed_frontiers.tag.CFrontiersItemTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
@@ -22,7 +22,7 @@ import net.minecraftforge.items.ItemStackHandler;
 
 public class SyringeRackBentity extends BaseContainerBlockEntity {
 
-	public static final int AMOUNT_OF_SLOTS = 12;
+	public static final int AMOUNT_OF_SLOTS = 48;
 	private final ItemStackHandler item_handler = new ItemStackHandler(AMOUNT_OF_SLOTS) {
 		@Override
 		protected void onContentsChanged( int slot ) {
@@ -30,6 +30,10 @@ public class SyringeRackBentity extends BaseContainerBlockEntity {
 			if( level != null && !level.isClientSide ) {
 				level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), 3);
 			}
+		}
+		@Override
+		public boolean isItemValid(int slot, ItemStack stack) {
+			return slot >= 0 && slot < AMOUNT_OF_SLOTS && stack.is(CFrontiersItemTags.SYRINGE_RACK_COMPATIBLE);
 		}
 	};
 	private LazyOptional<IItemHandler> l_item_handler = LazyOptional.empty();
@@ -44,7 +48,7 @@ public class SyringeRackBentity extends BaseContainerBlockEntity {
 	}
 	@Override
 	public AbstractContainerMenu createMenu(int pContainerId, Inventory pInventory) {
-		return null;
+		return new SyringeRackMenu(pContainerId, pInventory, this);
 	}
 
 	@Override
@@ -75,44 +79,26 @@ public class SyringeRackBentity extends BaseContainerBlockEntity {
 	public ItemStack getItem(int pSlot) {
 		return item_handler.getStackInSlot(pSlot);
 	}
-	/**
-	 * Removes up to a specified number of items from an inventory slot and returns them in a new stack.
-	 *
-	 * @param pSlot
-	 * @param pAmount
-	 */
+
 	@Override
 	public ItemStack removeItem(int pSlot, int pAmount) {
 		return item_handler.extractItem(pSlot, pAmount, false);
 	}
-	/**
-	 * Removes a stack from the given slot and returns it.
-	 *
-	 * @param pSlot
-	 */
+
 	@Override
 	public ItemStack removeItemNoUpdate(int pSlot) {
 		return item_handler.getStackInSlot(pSlot).copyAndClear();
 	}
-	/**
-	 * Sets the given item stack to the specified slot in the inventory (can be crafting or armor sections).
-	 *
-	 * @param pSlot
-	 * @param pStack
-	 */
+
 	@Override
 	public void setItem(int pSlot, ItemStack pStack) {
 		item_handler.getStackInSlot(pSlot).setCount(0);
 		item_handler.insertItem(pSlot, pStack, false);
 	}
-	/**
-	 * Don't rename this method to canInteractWith due to conflicts with Container
-	 *
-	 * @param pPlayer
-	 */
+
 	@Override
 	public boolean stillValid(Player pPlayer) {
-		return Container.stillValidBlockEntity(this, pPlayer);
+		return true; //Container.stillValidBlockEntity(this, pPlayer);
 	}
 	@Override
 	public void clearContent() {
@@ -142,5 +128,10 @@ public class SyringeRackBentity extends BaseContainerBlockEntity {
 	public void invalidateCaps() {
 		super.invalidateCaps();
 		l_item_handler.invalidate();
+	}
+
+	@Override
+	public boolean canPlaceItem(int pIndex, ItemStack pStack) {
+		return item_handler.isItemValid(pIndex, pStack);
 	}
 }
