@@ -22,7 +22,6 @@ public class SyringeRackMenu extends AbstractContainerMenu {
 		super(CFrontiersMenus.SYRINGE_RACK_MENU.get(), container_id);
 		this.bentity = (SyringeRackBentity) bentity;
 		this.level = inv.player.level();
-		checkContainerSize(inv, SyringeRackBentity.AMOUNT_OF_SLOTS);
 		addPlayerInventory(inv);
 		addPlayerHotbar(inv);
 
