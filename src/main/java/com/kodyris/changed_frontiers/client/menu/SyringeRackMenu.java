@@ -85,9 +85,9 @@ public class SyringeRackMenu extends AbstractContainerMenu {
 	}
 
 	private void addSlots( IItemHandler inv ) {
-		for( int x=0; x<8; x++) {
-			for( int y=0; y<6; y++) {
-				this.addSlot(new SlotItemHandler( inv, 6*x + y, x*18, y*18));
+		for( int y=0; y<6; y++) {
+			for( int x=0; x<8; x++) {
+				this.addSlot(new SlotItemHandler( inv, x + 8*y, 17 + x*18, 18 + y*18));
 			}
 		}
 	}
@@ -95,14 +95,14 @@ public class SyringeRackMenu extends AbstractContainerMenu {
 	private void addPlayerInventory( Inventory inv ) {
 		for( int y=0; y<3; y++) {
 			for(int x=0; x<9; x++) {
-				this.addSlot(new Slot(inv, x + y*9 + 9, 8 + x*18, 63 + y*18));
+				this.addSlot(new Slot(inv, x + y*9 + 9, 8 + x*18, 140 + y*18));
 			}
 		}
 	}
 
 	private void addPlayerHotbar( Inventory inv ) {
 		for( int x=0; x<9; x++) {
-			this.addSlot(new Slot(inv, x, 8 + x*18, 121));
+			this.addSlot(new Slot(inv, x, 8 + x*18, 198));
 		}
 	}
 

@@ -25,9 +25,9 @@ public class SyringeRackScreen extends AbstractContainerScreen<SyringeRackMenu> 
 		RenderSystem.setShaderTexture(0,TEXTURE);
 		int x = (width - imageWidth) / 2;
 		int y = (height - imageHeight) / 2;
+		inventoryLabelY = 129;
 
-		//TODO: FIX COORDINATES
-		pGuiGraphics.blit(TEXTURE, x, y, 0, 0, 176, 145, 176, 145);
+		pGuiGraphics.blit(TEXTURE, x, y, 0, 0, 176, 222, 176, 222);
 
 	}
 
