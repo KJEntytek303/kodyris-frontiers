@@ -6,6 +6,7 @@ import com.kodyris.changed_frontiers.init.CFrontiersBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -95,6 +96,10 @@ public class SyringeRackBlock extends BaseEntityBlock {
 	public void onRemove(BlockState pState, Level pLevel, BlockPos pPos, BlockState pNewState, boolean pMovedByPiston) {
 		if( pState.getValue(HALF) == DoubleBlockHalf.UPPER) {
 			pLevel.destroyBlock(pPos.below(), true);
+		} else {
+			if( pLevel.getBlockEntity(pPos) instanceof SyringeRackBentity bentity) {
+				Containers.dropContents(pLevel, pPos, bentity);
+			}
 		}
 
 		super.onRemove(pState, pLevel, pPos, pNewState, pMovedByPiston);
