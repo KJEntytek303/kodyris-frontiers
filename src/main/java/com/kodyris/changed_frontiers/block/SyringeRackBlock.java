@@ -12,6 +12,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -26,6 +27,9 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.network.NetworkHooks;
 import org.jetbrains.annotations.Nullable;
 
@@ -41,6 +45,21 @@ public class SyringeRackBlock extends BaseEntityBlock {
 			.setValue(HALF, DoubleBlockHalf.LOWER)
 		);
 	}
+
+	/*
+	public static final VoxelShape SHAPE_SOUTH = Shapes.or(
+		Shapes.or(
+			Shapes.box(0,0,0,1.0,1,1 - 1.0/16),
+			Shapes.box(0,0,1 - 1.0/16, 1.0/16, 1, 1)),
+		Shapes.box(1 - 1.0/16, 0, 1 - 1.0/16, 1, 1, 1)
+	);
+
+
+	@Override
+	public VoxelShape getShape(BlockState pState, BlockGetter pLevel, BlockPos pPos, CollisionContext pContext) {
+		return SHAPE_SOUTH;
+	}
+	 */
 
 	public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
 	public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
